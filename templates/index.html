@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/main.css') }}">
+
+
+    <title>Document</title>
+</head>
+<body>
+    <h1>SISTEMA DE GESTION DE TAREAS</h1>
+    <div class="tareas" >
+        <!--seccion para la tarea actual-->
+        <section class="section tarea-actual">
+            <h2>Tarea actual</h2>
+            <!-- Puedo hacer codigo de tipo if y for en el html si la tarea actual no es igual a comillas comillas ejecute el codigo de abajo  -->
+             {% if not currentTask=='' %}
+            <!-- div para mostrar la tarea actual -->
+             <div class="tarea">
+                <span class="descripcion">{{ user.currentTask.description }}</span>
+                <span class="fecha">{{ user.currentTask.dueDate }}</span>
+             </div>
+             <form action="/end-task" method="POST">
+             <button>Finalizar Tarea</button>
+             </form>
+             {% else %}
+             <span> SIN TAREAS ACTUALMENTE</span>
+             {% endif %}
+        </section>
+        <!--seccion para las tareas futuras-->
+        <section class="section tareas-futuras">
+            <div class="tareas-futuras--title">
+                <h2>Tareas Futuras</h2>
+                <a href="/add-task">
+                <button>Agregar nueva tarea</button>
+                </a>
+            </div>
+            <!--aQUI PONGO MI CICLO FOR con el fin de que en el fronted de mi aplicacion salga la lista de tareas-->
+            <!--Despues donde estan los span de descripcion y fecha los cambio por funciones de la clase -->
+            {% for task in user.taskList %}
+            <div class="tarea">
+                <span class="descripcion">{{ task.description}}</span> <!--aqui llamo la funcion de la descripcion de la tarea-->
+                <span class="fecha">{{ task.dueDate}}</span><!--aqui llamo la funcion de la descripcion de la fecha de la tarea-->
+             </div>
+             {% endfor %}
+        </section>
+         
+    </div>
+</body>
+</html>
